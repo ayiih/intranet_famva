@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Turnos Sábados 2026 - JFVA</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --surface:#ffffff; --text:#0f172a; --muted:#475569; --line:rgba(15,23,42,.10);
+      --primary:#003b71; --primary-2:#0b5ea8; --accent:#caa44a;
+      --good:#16a34a;
+      --radius:16px; --shadow:0 12px 30px rgba(2,6,23,.10);
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(11,94,168,.10), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(202,164,74,.10), transparent 55%),
+        var(--bg);
+    }
+    header{max-width:1200px;margin:0 auto;padding:26px 18px 12px}
+    .topbar{
+      display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+      padding:14px; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+      background:linear-gradient(180deg, rgba(0,59,113,.10), rgba(0,59,113,.04));
+    }
+    .brand{display:flex; gap:12px; align-items:flex-start; min-width:min(720px,100%)}
+    .mark{
+      width:44px; height:44px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(0,59,113,1), rgba(11,94,168,1));
+      box-shadow:0 10px 22px rgba(0,59,113,.25);
+      display:grid; place-items:center; color:#fff; font-weight:900; letter-spacing:.5px; user-select:none;
+    }
+    h1{margin:0;font-size:clamp(20px,2.4vw,32px);line-height:1.1;letter-spacing:.2px;color:var(--primary)}
+    .subtitle{margin:8px 0 0;color:var(--muted);line-height:1.5;max-width:90ch}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-left:auto}
+    .chip{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);
+      border-radius:999px;background:rgba(255,255,255,.70);color:var(--muted);font-size:12px;white-space:nowrap}
+    .chip b{color:var(--text)}
+    main{max-width:1200px;margin:0 auto;padding:14px 18px 34px}
+    .card{
+      background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:var(--radius);
+      box-shadow:var(--shadow); overflow:hidden; backdrop-filter:saturate(1.1) blur(4px);
+    }
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; padding:14px; align-items:flex-end;
+      background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .controls .spacer{flex:1}
+    label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+    .field{min-width:220px}
+    select, input[type="search"], textarea{
+      width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(15,23,42,.15);
+      background:rgba(255,255,255,.95); color:var(--text); outline:none;
+    }
+    input::placeholder{color:rgba(71,85,105,.75)}
+    select:focus, input:focus, textarea:focus{border-color:rgba(11,94,168,.45); box-shadow:0 0 0 3px rgba(11,94,168,.12)}
+    .btn{
+      appearance:none; border:1px solid rgba(15,23,42,.15); background:rgba(255,255,255,.95); color:var(--text);
+      border-radius:12px; padding:10px 12px; cursor:pointer; font-weight:800;
+      transition:transform .06s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; gap:8px; align-items:center; user-select:none; white-space:nowrap;
+    }
+    .btn:hover{background:#fff; border-color:rgba(15,23,42,.22)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{border-color:rgba(0,59,113,.30); background:linear-gradient(180deg, rgba(0,59,113,.12), rgba(11,94,168,.10)); color:var(--primary)}
+    .btn.primary:hover{border-color:rgba(0,59,113,.40)}
+    .btn.danger{border-color:rgba(220,38,38,.25); color:#991b1b; background:rgba(220,38,38,.06)}
+    .btn.small{padding:8px 10px; border-radius:10px; font-size:13px}
+    .hint{color:var(--muted);font-size:12px;padding:10px 14px 14px;background:linear-gradient(180deg, rgba(202,164,74,.10), transparent 70%);border-bottom:1px solid var(--line)}
+    .table-wrap{overflow:auto}
+    table{width:100%; border-collapse:collapse; min-width:1100px; font-size:14px; background:rgba(255,255,255,.85)}
+    thead th{
+      position:sticky; top:0; z-index:1; text-align:left;
+      background:linear-gradient(180deg, rgba(0,59,113,1), rgba(0,59,113,.92));
+      border-bottom:1px solid rgba(255,255,255,.18);
+      color:#eaf2ff; font-size:12px; letter-spacing:.4px; text-transform:uppercase;
+      padding:12px 14px;
+    }
+    tbody td{padding:10px 14px; border-bottom:1px solid rgba(15,23,42,.08); vertical-align:middle}
+    tbody tr:hover td{background:rgba(11,94,168,.04)}
+    .mono{font-family:var(--mono); font-size:13px}
+    .muted{color:var(--muted)}
+    .entry{width:100%; padding:9px 10px; border-radius:12px; border:1px solid rgba(15,23,42,.15); background:#fff; color:var(--text); outline:none}
+    .entry:focus{border-color:rgba(11,94,168,.45); box-shadow:0 0 0 3px rgba(11,94,168,.12)}
+    .badge{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; border:1px solid rgba(15,23,42,.12); background:rgba(255,255,255,.80); font-size:12px; color:var(--text); white-space:nowrap}
+    .dot{width:8px; height:8px; border-radius:999px; background:var(--good); box-shadow:0 0 0 3px rgba(22,163,74,.10)}
+    .footer-bar{padding:12px 14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; color:var(--muted); font-size:12px; border-top:1px solid var(--line); background:rgba(255,255,255,.85)}
+    footer.site{max-width:1200px;margin:0 auto;padding:14px 18px 26px;color:var(--muted);font-size:12px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+    footer.site .left b, footer.site .right b{color:var(--text)}
+    .kbd{font-family:var(--mono); border:1px solid rgba(15,23,42,.12); background:#fff; padding:2px 6px; border-radius:8px; font-size:12px}
+
+    .modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,.45); display:none; align-items:center; justify-content:center; padding:18px; z-index:50}
+    .modal{width:min(980px,100%); background:rgba(255,255,255,.98); border:1px solid rgba(15,23,42,.15); border-radius:18px; box-shadow:0 30px 70px rgba(2,6,23,.28); overflow:hidden}
+    .modal header{padding:14px 14px 10px; border-bottom:1px solid rgba(15,23,42,.10); margin:0; max-width:none}
+    .modal h2{margin:0; font-size:16px; color:var(--primary)}
+    .modal p{margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.4}
+    .modal .body{padding:12px 14px 14px}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:10px 0 12px}
+    .row .left, .row .right{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    textarea{min-height:320px; font-family:var(--mono); font-size:12px; line-height:1.45; background:#fff}
+    .modal .foot{padding:12px 14px; border-top:1px solid rgba(15,23,42,.10); display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; background:rgba(0,59,113,.04)}
+    .modal .note{font-size:12px; color:var(--muted)}
+    .toast{position:fixed; right:16px; bottom:16px; max-width:min(520px, calc(100vw - 32px));
+      background:rgba(255,255,255,.98); border:1px solid rgba(15,23,42,.12); border-left:4px solid var(--primary-2);
+      border-radius:14px; box-shadow:0 20px 50px rgba(2,6,23,.18); padding:10px 12px; font-size:13px; color:var(--text);
+      display:none; z-index:60}
+
+    @media (max-width:640px){ .field{min-width:100%} table{min-width:980px} .brand{min-width:100%} }
+    @media print{
+      header,.controls,.hint,.footer-bar,footer.site,.modal-backdrop,.toast{display:none!important}
+      body{background:#fff; color:#000}
+      .card{box-shadow:none; border:1px solid #e5e7eb}
+      thead th{position:static}
+      .entry{border:1px solid #cbd5e1}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">JF</div>
+      <div>
+        <h1>Turnos Sábados 2026 · JFVA</h1>
+        <p class="subtitle">
+          Puedes editar los turnos <b>sin tocar el código</b> desde <span class="kbd">⚙️ Administrar turnos</span> (queda guardado en este navegador).
+          Consejera Técnica y Juez se ingresan por fecha (también se guardan).
+        </p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="chip">Modo: <b>Intranet</b></span>
+
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-label="Turnos">
+    <div class="controls">
+      <div class="field">
+        <label for="month">Mes</label>
+        <select id="month">
+          <option value="__all__">Todos</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search">Buscar (cualquier nombre)</label>
+        <input id="search" type="search" placeholder="Ej: Claudia, Sebastián, Joana…" autocomplete="off"/>
+      </div>
+
+      <div class="spacer"></div>
+
+      <a class="btn small" href="index.html">🏠 Volver al inicio</a>
+      <button class="btn small" id="manage" title="Editar turnos sin tocar el código">⚙️ Administrar turnos</button>
+      <button class="btn small" id="clear" title="Limpiar filtros">🧹 Limpiar</button>
+      <button class="btn small" id="print" title="Imprimir">🖨️ Imprimir</button>
+      <button class="btn primary small" id="csv" title="Exportar a CSV">⬇️ CSV</button>
+    </div>
+
+    <div class="hint">
+      Tip: Si necesitas cambiar muchos nombres de golpe, abre <b>Administrar turnos</b> y pega la lista en JSON (ya viene con plantilla).
+      La búsqueda considera también lo escrito en <b>Consejera Técnica</b> y <b>Juez</b>.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:140px;">Fecha</th>
+            <th style="width:120px;">Día</th>
+            <th style="width:240px;">Funcionario 1</th>
+            <th style="width:240px;">Funcionario 2</th>
+            <th style="width:260px;">Consejera Turno</th>
+            <th style="width:260px;">Juez Turno</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-bar">
+      <div class="badge"><span class="dot"></span><span><b id="count">0</b> sábados</span></div>
+      <div class="muted">Turnos editables + ingreso manual por fecha (guardado local).</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="left">© <b>Juzgado de Familia de Villa Alemana</b></div>
+  <div class="right">Web creada por: <b>Sebastian Inostroza</b></div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <header>
+      <h2 id="modalTitle">Administrar turnos (Funcionario 1 / Funcionario 2 / Consejera / Juez)</h2>
+      <p>
+        Edita/pega la lista completa en JSON. Se guarda en este navegador.
+        Formato: <span class="kbd">{ "date":"2026-02-07","month":"Febrero","func1":"Nombre","func2":"Nombre","consejera":"Nombre","juez":"Nombre" }</span>
+      </p>
+    </header>
+
+    <div class="body">
+      <div class="row">
+        <div class="left">
+          <button class="btn small" id="loadDefault">↩️ Cargar original</button>
+          <button class="btn small" id="downloadJson">⬇️ Descargar JSON</button>
+          <label class="btn small" for="uploadJson" style="cursor:pointer">⬆️ Importar JSON</label>
+          <input id="uploadJson" type="file" accept=".json,application/json" style="display:none"/>
+        </div>
+</div>
+
+      <label for="dataEditor">Listado de turnos (JSON)</label>
+      <textarea id="dataEditor" spellcheck="false"></textarea>
+    </div>
+
+    <div class="foot">
+      <div class="note">Atajo: <span class="kbd">Esc</span> para cerrar.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn small" id="closeModal">Cerrar</button>
+        <button class="btn primary" id="saveData">💾 Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MONTH_ORDER = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+const RAW_ROWS = [
+  // date         , Funcionario 1              , Funcionario 2               , Consejera Turno     , Juez Turno
+  ["2026-01-03"  , "Carlos Oñate"              , "Oscar Méndez"               , ""                  , ""],
+  ["2026-01-10"  , "Francisca Cáceres"         , "Joana Weintraub"            , ""                  , ""],
+  ["2026-01-17"  , "Paula Villablanca"         , "Franco Bourgeois"           , ""                  , ""],
+  ["2026-01-24"  , "Montserrat Olivares"       , "Zintia Sánchez"             , ""                  , ""],
+  ["2026-01-31"  , "Nicolas Palacios"          , "Funcionario (Por Manoly)"  , ""                  , ""],
+
+  ["2026-02-07"  , "Sebastian Andrade"         , "Sebastian Inostroza"        , "Claudia García"    , "Gabriela Ali"],
+  ["2026-02-14"  , "Sebastián Andrade"         , "Franco Bourgeois"            , "Oriana Sánchez"   , "Jessica Bronfman"],
+  ["2026-02-21"  , "Karen Jara"                , "Montserrat Olivares"        , "Solange Núñez"   , "Marcela Villegas"],
+  ["2026-02-28"  , "Valeria Aballay"          , "Nicolás Palacios"  , "Claudia García"   , "Gabriela Ali"],
+
+  ["2026-03-07"  , "Astrid Gorigoytia"          , "Francisca Cáceres"          , "CT Titular 3"   , "Jessica Bronfman"],
+  ["2026-03-14"  , "Camila Carrera"             , "Oscar Méndez"               , "Oriana Sánchez"   , "Marcela Villegas"],
+  ["2026-03-21"  , "Héctor Soto"                , "Nicolás Palacios"           , "Solange Núñez"   , "Gabriela Ali"],
+  ["2026-03-28"  , "Paula Villablanca"          , "Carlos Oñate"               , "Claudia García"   , "Jessica Bronfman"],
+
+  ["2026-04-04"  , "FERIADO"                    , "FERIADO"                    , "FERIADO"    , "FERIADO"],
+  ["2026-04-11"  , "Ana María Cayuman"          , "Joana Weintraub"            , ""   , ""],
+  ["2026-04-18"  , "Carolina Osandon"           , "Franco Bourgeois"           , ""   , ""],
+  ["2026-04-25"  , "Funcionario (Por Manoly)"  , "Sebastian Inostroza"        , ""   , ""],
+
+  ["2026-05-02"  , "Francisca Cáceres"          , "Karen Jara"                 , ""   , ""],
+  ["2026-05-09"  , "Astrid Gorigoytia"          , "Montserrat Olivares"        , ""   , ""],
+  ["2026-05-16"  , "Camila Carrera"             , "Joana Weintraub"            , ""   , ""],
+  ["2026-05-23"  , "Nicolás Palacios"           , "Valeria Aballay"            , ""   , ""],
+  ["2026-05-30"  , "Héctor Soto"                , "Zintia Sánchez"             , ""   , ""],
+
+  ["2026-06-06"  , "Ana María Cayuman"          , "Oscar Méndez"               , ""   , ""],
+  ["2026-06-13"  , "Sebastián Andrade"          , "Funcionario (Por Manoly)"  , ""   , ""],
+  ["2026-06-20"  , "Karen Jara"                 , "Carolina Osandon"           , ""   , ""],
+  ["2026-06-27"  , "Joana Weintraub"            , "Paula Villablanca"          , ""   , ""],
+
+  ["2026-07-04"  , "Astrid Gorigoytia"          , "Carlos Oñate"               , ""   , ""],
+  ["2026-07-11"  , "Camila Carrera"             , "Sebastián Inostroza"        , ""   , ""],
+  ["2026-07-18"  , "Zintia Sánchez"             , "Valeria Aballay"            , ""   , ""],
+  ["2026-07-25"  , "Héctor Soto"                , "Sebastian Andrade"          , ""   , ""],
+
+  ["2026-08-01"  , "Ana María Cayuman"          , "Montserrat Olivares"        , ""   , ""],
+  ["2026-08-08"  , "Nicolás Palacios"           , "Franco Bourgeois"           , ""   , ""],
+  ["2026-08-15"  , "FERIADO"                    , "FERIADO"                    , "FERIADO"    , "FERIADO"],
+  ["2026-08-22"  , "Karen Jara"                 , "Francisca Cáceres"          , ""   , ""],
+  ["2026-08-29"  , "Valeria Aballay"            , "Oscar Mendez"               , ""   , ""],
+
+  ["2026-09-05"  , "Astrid Gorigoytia"          , "Zintia Sánchez"             , ""   , ""],
+  ["2026-09-12"  , "Héctor Soto"                , "Carlos Oñate"               , ""   , ""],
+  ["2026-09-19"  , "FERIADO"                    , "FERIADO"                    , "FERIADO"    , "FERIADO"],
+  ["2026-09-26"  , "Carolina Osandon"           , "Paula Villablanca"          , ""   , ""],
+
+  ["2026-10-03"  , "Camila Carrera"             , "Sebastian Inostroza"        , ""   , ""],
+  ["2026-10-10"  , "Ana María Cayuman"          , "Montserrat Olivares"        , ""   , ""],
+  ["2026-10-17"  , "Valeria Aballay"            , "Carolina Osandon"           , ""   , ""],
+  ["2026-10-24"  , "Paula Villablanca"          , "Sebastián Andrade"          , ""   , ""],
+  ["2026-10-31"  , "FERIADO"                    , "FERIADO"                    , "FERIADO"    , "FERIADO"],
+
+  ["2026-11-07"  , "Joana Weintraub"            , "Franco Bourgeois"           , ""   , ""],
+  ["2026-11-14"  , "Astrid Gorigoytia"          , "Oscar Méndez"               , ""   , ""],
+  ["2026-11-21"  , "Karen Jara"                 , "Zintia Sánchez"             , ""   , ""],
+  ["2026-11-28"  , "Héctor Soto"                , "Nicolás Palacios"           , ""   , ""],
+
+  ["2026-12-05"  , "Sebastian Inostroza"        , "Carlos Oñate"               , ""   , ""],
+  ["2026-12-12"  , "Ana María Cayuman"          , "Camila Carrera"             , ""   , ""],
+  ["2026-12-19"  , "Sebastián Andrade"          , "Montserrat Olivares"        , ""   , ""],
+  ["2026-12-26"  , "Francisca Cáceres"          , "Funcionario (Por Manoly)"  , ""   , ""]
+];
+
+/* ============================
+   CONVERSIÓN AUTOMÁTICA
+   ============================ */
+const DEFAULT_DATA = RAW_ROWS.map(
+  ([date, func1, func2, consejera, juez]) => ({
+    date,
+    month: MONTH_ORDER[new Date(date + "T00:00:00").getMonth()],
+    func1,
+    func2,
+    consejera,
+    juez
+  })
+);
+
+console.log("Turnos cargados:", DEFAULT_DATA);
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.style.display='none', 2600);
+}
+
+function normalize(s) {
+  return (s || "").toString().toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+function dayName(isoDate) {
+  const d = new Date(isoDate + "T00:00:00");
+  const names = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  return names[d.getDay()];
+}
+function formatDate(isoDate) {
+  const d = new Date(isoDate + "T00:00:00");
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+}
+function escapeHtml(s) {
+  return (s || "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+}
+function safeParseJson(text){
+  const trimmed = (text || "").trim();
+  if (!trimmed) return null;
+  return JSON.parse(trimmed);
+}
+function sortData(data){ return [...data].sort((a,b) => String(a.date).localeCompare(String(b.date))); }
+
+function loadTurnos(){
+  try{
+    const raw = localStorage.getItem(DATA_KEY);
+    if(!raw) return sortData(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    if(!Array.isArray(parsed)) return sortData(DEFAULT_DATA);
+    return sortData(parsed);
+  }catch{ return sortData(DEFAULT_DATA); }
+}
+function saveTurnos(data){ localStorage.setItem(DATA_KEY, JSON.stringify(sortData(data))); }
+
+function setEntry(store, isoDate, patch) {
+  const cur = getEntry(store, isoDate);
+  store[isoDate] = { ...cur, ...patch };
+  saveManual(store);
+}
+
+const monthSel = document.getElementById('month');
+const searchInp = document.getElementById('search');
+const tbody = document.getElementById('tbody');
+const countEl = document.getElementById('count');
+
+function uniqueMonths(DATA) {
+  const set = new Set(DATA.map(x => x.month));
+  return MONTH_ORDER.filter(m => set.has(m));
+}
+
+function filteredRows(DATA) {
+  const m = monthSel.value;
+  const q = normalize(searchInp.value.trim());
+
+  return DATA.filter(item => {
+    if (m !== "__all__" && item.month !== m) return false;
+    if (!q) return true;
+    const hay = normalize(item.func1) + " " + normalize(item.func2) + " " + normalize(item.consejera) + " " + normalize(item.juez);
+    return hay.includes(q);
+  });
+}
+
+function render() {
+  const DATA = loadTurnos();
+  const rows = filteredRows(DATA);
+  tbody.innerHTML = rows.map(item => {
+    return `
+      <tr>
+        <td class="mono">${formatDate(item.date)}</td>
+        <td>${dayName(item.date)}</td>
+        <td>${item.func1 ? escapeHtml(item.func1) : '<span class="muted">—</span>'}</td>
+        <td>${item.func2 ? escapeHtml(item.func2) : '<span class="muted">—</span>'}</td>
+        <td>${item.consejera ? escapeHtml(item.consejera) : '<span class="muted">—</span>'}</td>
+        <td>${item.juez ? escapeHtml(item.juez) : '<span class="muted">—</span>'}</td>
+      </tr>
+    `;
+  }).join("");
+
+    countEl.textContent = rows.length;
+
+  // meses
+  const months = uniqueMonths(DATA);
+  const current = monthSel.value;
+  const existing = Array.from(monthSel.querySelectorAll('option')).map(o => o.value);
+  const needed = ["__all__", ...months];
+  if(existing.join("|") !== needed.join("|")){
+    monthSel.innerHTML = `<option value="__all__">Todos</option>`;
+    for (const mon of months) {
+      const opt = document.createElement('option');
+      opt.value = mon;
+      opt.textContent = mon;
+      monthSel.appendChild(opt);
+    }
+    monthSel.value = (needed.includes(current) ? current : "__all__");
+  }
+}
+
+function toCSV(rows) {
+  const header = ["Fecha","Día","Funcionario 1","Funcionario 2","Consejera Turno","Juez Turno"];
+  const lines = [header.join(",")];
+  for (const item of rows) {
+        const line = [
+      formatDate(item.date),
+      dayName(item.date),
+      (item.func1 || "").replaceAll('"','""'),
+      (item.func2 || "").replaceAll('"','""'),
+      (item.consejera || "").replaceAll('"','""'),
+      (item.juez || "").replaceAll('"','""'),
+    ].map(x => `"${x}"`).join(",");
+    lines.push(line);
+  }
+  return lines.join("\n");
+}
+
+/* Modal */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const dataEditor = document.getElementById('dataEditor');
+
+function openModal() {
+  dataEditor.value = JSON.stringify(loadTurnos(), null, 2);
+  modalBackdrop.style.display = 'flex';
+  setTimeout(() => dataEditor.focus(), 0);
+}
+function closeModal() { modalBackdrop.style.display = 'none'; }
+
+document.getElementById('manage').addEventListener('click', openModal);
+document.getElementById('closeModal').addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e) => { if(e.target === modalBackdrop) closeModal(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && modalBackdrop.style.display === 'flex') closeModal(); });
+
+document.getElementById('saveData').addEventListener('click', () => {
+  try{
+    const parsed = safeParseJson(dataEditor.value);
+    if(!Array.isArray(parsed)) { toast("El JSON debe ser una lista (array) de turnos."); return; }
+    for(const [i,t] of parsed.entries()) {
+      if(!t || typeof t !== 'object') throw new Error(`Fila ${i+1}: objeto inválido`);
+      if(!t.date || !t.month) throw new Error(`Fila ${i+1}: faltan campos date/month`);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date))) throw new Error(`Fila ${i+1}: date debe ser YYYY-MM-DD`);
+      t.func1 = (t.func1 ?? "").toString();
+      t.func2 = (t.func2 ?? "").toString();
+      t.month = t.month.toString();
+    }
+    saveTurnos(parsed);
+    render();
+    toast("Turnos guardados ✅");
+    closeModal();
+  }catch(err){ toast("No se pudo guardar: " + (err?.message || "JSON inválido")); }
+});
+
+document.getElementById('loadDefault').addEventListener('click', () => {
+  dataEditor.value = JSON.stringify(DEFAULT_DATA, null, 2);
+  toast("Cargado el listado original (aún no se guarda).");
+});
+
+document.getElementById('downloadJson').addEventListener('click', () => {
+  const data = loadTurnos();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = "turnos_sabados_2026_jfva.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('uploadJson').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if(!file) return;
+  try{
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    if(!Array.isArray(parsed)) throw new Error("El archivo debe contener un array de turnos.");
+    dataEditor.value = JSON.stringify(parsed, null, 2);
+    toast("Importado ✅ (presiona Guardar cambios).");
+  }catch(err){ toast("No se pudo importar: " + (err?.message || "archivo inválido")); }
+  finally{ e.target.value = ""; }
+});
+
+/* Controles */
+monthSel.addEventListener('change', render);
+searchInp.addEventListener('input', render);
+
+document.getElementById('clear').addEventListener('click', () => {
+  monthSel.value = "__all__";
+  searchInp.value = "";
+  render();
+  searchInp.focus();
+});
+
+document.getElementById('print').addEventListener('click', () => window.print());
+
+document.getElementById('csv').addEventListener('click', () => {
+  const DATA = loadTurnos();
+  const rows = filteredRows(DATA);
+  const csv = toCSV(rows);
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = "turnos_sabados_2026_jfva.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+render();
+</script>
+</body>
+</html>
